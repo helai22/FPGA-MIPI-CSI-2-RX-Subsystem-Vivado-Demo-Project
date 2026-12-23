@@ -1,19 +1,25 @@
 ![语言](https://img.shields.io/badge/语言-verilog_(IEEE1364_2001)-9A90FD.svg) ![部署](https://img.shields.io/badge/部署-vivado-FF1010.svg)
 
-| [中文](#cn) | [English](#en)
+| [中文](#cn)  |  [English](#en)
 
-<span id="cn">FPGA 采集 OV5640 MIPI 视频转 HDMI/DP 显示（Xilinx 系列 FPGA 工程源码）</span>
+<span id="cn">FPGA解码MIPI视频，基于MIPI CSI-2 RX Subsystem架构实现，提供13套工程源码和技术支持</span>
 ===========================
 
 # 1、创作背景
 FPGA实现MIPI视频解码现状：
 
 MIPI视频解码分为D-PHY和CSI-2两大部分，其中D-PHY属于物理层，依托硬件，灵活性不高，方案不多；CSI-2属于协议层，依托代码，灵活性很高，方案很多；所以只要实现了D-PHY，MIPI-CSI解码其实就很灵活了；
+
 第一种D-PHY方案是使用FPGA内部资源，目前FPGA内部继承了硬核MIPI D-PHY的可选方案还是很丰富，国产的高云、安路、易灵思等都有，Xilinx则只有UltraScale高端系列FPGA才有，该方案优点是设计简单，缺点是硬件成本较高；
+
 第二种是使用专用的D-PHY芯片，比如MC20901，该方案优点是设计简单，缺点是硬件成本较高；
+
 第三种是使用权电阻网络实现D-PHY功能，该方案是Xilinx官方推荐的一种简单、低速的D-PHY方案，通常用于测试，该方案优点是电路简单，硬件成本低，缺点是性能适中，无法用于高端场景；
+
 本设计使用权电阻网络实现D-PHY功能；
+
 D-PHY过后是协议层的CSI-2 RX解码，目前各大FPGA厂商几乎都有自己的IP核，当然，用户也可以自己用RTL实现CSI-2 RX解码；
+
 本设计直接使用Xilinx官方的MIPI CSI-2 RX Subsystem IP核实现解码。
 
 ## 工程概述
@@ -581,12 +587,22 @@ https://shop383361986.taobao.com/category.htm?spm=pc_detail.30350276.shop_block.
 # 1. Background
 Current state of MIPI video decoding on FPGAs:
 
-MIPI video decoding is split into two parts: D-PHY and CSI-2. D-PHY is the physical layer, which depends on hardware and therefore offers limited flexibility and few implementation options; CSI-2 is the protocol layer, implemented in logic, which offers high flexibility and many possible architectures. Once the D-PHY is in place, MIPI CSI-2 decoding becomes highly flexible.
+MIPI video decoding is split into two parts: 
+
+D-PHY and CSI-2. D-PHY is the physical layer, which depends on hardware and therefore offers limited flexibility and few implementation options; 
+
+CSI-2 is the protocol layer, implemented in logic, which offers high flexibility and many possible architectures. Once the D-PHY is in place, MIPI CSI-2 decoding becomes highly flexible.
+
 The first D-PHY option uses resources inside the FPGA. There is now a wide choice of FPGAs with a hardened MIPI D-PHY, including domestic devices from Gowin, Anlogic and Efinix; at Xilinx, only the high-end UltraScale families offer it. This option is simple to design but has a higher hardware cost.
+
 The second option uses a dedicated D-PHY device such as the MC20901. It is likewise simple to design but carries a higher hardware cost.
+
 The third option implements the D-PHY with a passive resistor network. Recommended by Xilinx as a simple, low-speed D-PHY solution, it is typically used for test and evaluation. Its advantages are a simple circuit and low hardware cost; its limitations are moderate performance and unsuitability for high-end applications.
+
 This design uses the resistor network to implement the D-PHY function.
+
 Beyond the D-PHY comes CSI-2 RX decoding at the protocol layer. Nearly every major FPGA vendor now offers its own IP core, although users may of course implement a CSI-2 RX decoder in RTL themselves.
+
 This design uses the official Xilinx MIPI CSI-2 RX Subsystem IP core for decoding.
 
 
